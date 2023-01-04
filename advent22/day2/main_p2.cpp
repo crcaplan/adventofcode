@@ -12,7 +12,23 @@
 #include <algorithm>
 #include <sstream>
 
+enum options
+{
+    Rock,
+    Paper,
+    Scissors
+};
+
+enum outcomes
+{
+    Lose,
+    Draw,
+    Win
+};
+
 int round_score(std::ifstream *file);
+outcomes string_to_outcome(std::string game);
+options string_to_option(std::string player);
 
 int main()
 {
@@ -36,20 +52,22 @@ int round_score(std::ifstream *file)
     std::getline(*file, line);
     std::istringstream iss(line);
 
-    std::string player1;
-    std::string player2;
-    std::getline(iss, player1, ' ');
-    std::getline(iss, player2, ' ');
+    std::string playerString;
+    std::string gameString;
+    std::getline(iss, playerString, ' ');
+    std::getline(iss, gameString, ' ');
 
+    options player = string_to_option(playerString);
+    outcomes game = string_to_outcome(gameString);
 
-    if(strcmp(player2.c_str(),"X") == 0)
+    if(game == Lose)
     {
         // if you lose, no points
-        if(strcmp(player1.c_str(),"A") == 0)
+        if(player == Rock)
         {
             roundScore += 3; // lose with scissors
         }
-        else if(strcmp(player1.c_str(),"B") == 0)
+        else if(player == Paper)
         {
             roundScore += 1; // lose with rock
         }
@@ -58,15 +76,15 @@ int round_score(std::ifstream *file)
             roundScore += 2; // lose with paper
         }
     }
-    else if(strcmp(player2.c_str(),"Y") == 0)
+    else if(game == Draw)
     {
         // if you draw, 3 points
         roundScore += 3;
-        if(strcmp(player1.c_str(),"A") == 0)
+        if(player == Rock)
         {
             roundScore += 1; // draw with rock
         }
-        else if(strcmp(player1.c_str(),"B") == 0)
+        else if(player == Paper)
         {
             roundScore += 2; // draw with paper
         }
@@ -79,11 +97,11 @@ int round_score(std::ifstream *file)
     {
         // if you win, 6 points
         roundScore += 6;
-        if(strcmp(player1.c_str(),"A") == 0)
+        if(player == Rock)
         {
             roundScore += 2; // win with paper
         }
-        else if(strcmp(player1.c_str(),"B") == 0)
+        else if(player == Paper)
         {
             roundScore += 3; // win with scissors
         }
@@ -94,4 +112,36 @@ int round_score(std::ifstream *file)
     }
 
     return roundScore;
+}
+
+options string_to_option(std::string player)
+{
+    if(player[0] == 'A')
+    {
+        return Rock;
+    }
+    else if(player[0] == 'B')
+    {
+        return Paper;
+    }
+    else
+    {
+        return Scissors;
+    }
+}
+
+outcomes string_to_outcome(std::string game)
+{
+    if(game[0] == 'X')
+    {
+        return Lose;
+    }
+    else if(game[0] == 'Y')
+    {
+        return Draw;
+    }
+    else
+    {
+        return Win;
+    }
 }
